@@ -1,19 +1,12 @@
-import {
-  buildBracket,
-  reportResult,
-  resolveBracket,
-  type Entrant,
-  type MatchView,
-  type Results,
-} from "../lib/bracket";
+import AutoRefresh from "../components/AutoRefresh";
+import { buildBracket, getChampion, resolveBracket, type Entrant, type MatchView } from "../lib/bracket";
+import { hasDatabase, loadTournament } from "../server/db";
 
-// Sample data. Later this comes from the database.
-const teams = Array.from({ length: 8 }, (_, i) => `Team ${i + 1}`);
-const bracket = buildBracket(teams);
+// Build this page fresh for every visit, so it shows the latest results.
+export const dynamic = "force-dynamic";
 
-let results: Results = {};
-results = reportResult(bracket, results, 1, "Team 1");
-results = reportResult(bracket, results, 2, "Team 4");
+// Used on your own computer, where there's no database connected.
+const SAMPLE = { teams: Array.from({ length: 8 }, (_, i) => `Team ${i + 1}`), results: {} };
 
 const SECTIONS = [
   { side: "W", title: "Winners bracket" },
@@ -47,13 +40,29 @@ function MatchCard({ view }: { view: MatchView }) {
 }
 
 // The public home page. It only displays, so visitors can't change anything.
-export default function Home() {
+export default async function Home() {
+  const { teams, results } = hasDatabase() ? await loadTournament() : SAMPLE;
+
+  if (teams.length < 4) {
+    return (
+      <main>
+        <AutoRefresh />
+        <h1>League Tournament</h1>
+        <p>The bracket hasn&apos;t been posted yet.</p>
+      </main>
+    );
+  }
+
+  const bracket = buildBracket(teams);
   const views = resolveBracket(bracket, results);
+  const champion = getChampion(bracket, results);
 
   return (
     <main>
+      <AutoRefresh />
       <h1>League Tournament</h1>
-      <p>Sample bracket</p>
+      {!hasDatabase() && <p>Sample bracket</p>}
+      {champion && <p className="champion">Champion: {champion}</p>}
       {SECTIONS.map(({ side, title }) => {
         const inSide = views.filter((v) => v.match.side === side);
         const rounds = [...new Set(inSide.map((v) => v.match.round))];

@@ -1,6 +1,6 @@
 # Tournament Bracket Engine
 
-The brain of the tournament website. It builds a double elimination bracket for 4 to 64 teams, handles byes, tracks results, and tells you who can play right now. A public page shows a sample bracket. Database and staff login come next.
+The brain of the tournament website. It builds a double elimination bracket for 4 to 64 teams, handles byes, tracks results, and tells you who can play right now. The public page is at `/`, and staff report results at `/staff`. It needs `DATABASE_URL` and `STAFF_PASSWORD` (12+ characters) set in Vercel.
 
 ## Run it
 
@@ -56,4 +56,4 @@ In double elimination, every team except the champion loses exactly twice, and t
 
 ## What's not here yet
 
-Saving to a database, staff login, the pages that display the bracket, match scheduling, and the public view. This module is what all of those will call.
+Player signup, match scheduling, per-person staff accounts, and a limit on login attempts beyond a one second delay. Use a long password.

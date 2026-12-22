@@ -6,3 +6,10 @@ main { padding: 24px 16px; }
 .meta { font-size: 12px; color: #999; padding: 4px 8px; }
 .team { padding: 6px 8px; border-top: 1px solid #444; }
 .won { font-weight: 700; color: #7ee08a; }
+a { color: #8ab4ff; }
+input, button, textarea { font: inherit; padding: 8px 12px; border-radius: 6px; border: 1px solid #555; background: #2a2b31; color: #eee; }
+button { cursor: pointer; }
+textarea { display: block; width: 100%; max-width: 360px; box-sizing: border-box; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+.error { color: #ff8f8f; }
+.champion { font-size: 22px; color: #7ee08a; }
