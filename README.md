@@ -1,6 +1,6 @@
 # Tournament Bracket Engine
 
-The brain of the tournament website. It builds a double elimination bracket for 4 to 64 teams, handles byes, tracks results, and tells you who can play right now. It has no website, database, or login. Those get built on top of it.
+The brain of the tournament website. It builds a double elimination bracket for 4 to 64 teams, handles byes, tracks results, and tells you who can play right now. A public page shows a sample bracket. Database and staff login come next.
 
 ## Run it
 
@@ -11,6 +11,8 @@ npm run typecheck
 ```
 
 ## Read the files in this order
+
+The engine lives in `src/lib/bracket/`. The page that draws it is `src/app/page.tsx`. Start the site with `npm run dev`.
 
 1. `types.ts` has the vocabulary: matches, sources, results, entrants.
 2. `build.ts` builds the bracket. This is the interesting file.
